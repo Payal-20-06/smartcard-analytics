@@ -4,6 +4,9 @@
 ![Streamlit](https://img.shields.io/badge/Streamlit-Framework-FF4B4B)
 ![Scikit-Learn](https://img.shields.io/badge/Machine%20Learning-Scikit--Learn-F7931E)
 ![Plotly](https://img.shields.io/badge/Visualization-Plotly-3F4F75)
+[![Open in Streamlit](https://static.streamlit.io/badges/streamlit_badge_black_white.svg)](https://smartcard-analytics-dtoblegs7edoukfru2zegq.streamlit.app/)
+
+**🚀 Live Demo:** [https://smartcard-analytics-dtoblegs7edoukfru2zegq.streamlit.app/](https://smartcard-analytics-dtoblegs7edoukfru2zegq.streamlit.app/)
 
 Welcome to **SmartCard Analytics**, an advanced, interactive Customer Clustering and Intelligence System. Built with cutting-edge machine learning and a highly polished, responsive Streamlit dashboard, this application allows executives and data scientists to explore customer data, run clustering models, and extract actionable insights seamlessly.
 
