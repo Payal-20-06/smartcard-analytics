@@ -1,0 +1,167 @@
+/* Google Fonts */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+
+/* Base Styles */
+html, body, [class*="css"] {
+    font-family: 'Inter', sans-serif !important;
+}
+
+/* Streamlit main background */
+.stApp {
+    background: var(--bg-color, #0D0D12);
+    background-attachment: fixed;
+    color: var(--text-main, #E0E0E0) !important;
+}
+
+/* Force Streamlit Widgets text to be legible */
+[data-testid="stWidgetLabel"] p, 
+[data-testid="stMarkdownContainer"] p,
+[data-testid="stMarkdownContainer"] span {
+    color: var(--text-main, #E0E0E0) !important;
+}
+
+/* Glassmorphism Cards */
+.glass-card {
+    background: var(--card-bg, rgba(24, 24, 28, 0.6));
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid var(--card-border, rgba(255, 255, 255, 0.05));
+    border-radius: 12px;
+    padding: 24px;
+    box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.4);
+    transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+    margin-bottom: 24px;
+    position: relative;
+    overflow: hidden;
+}
+
+.glass-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0; height: 3px;
+    background: linear-gradient(90deg, var(--primary, #FF6B00), var(--secondary, #00FFFF));
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+.glass-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 15px 45px 0 rgba(255, 107, 0, 0.15);
+    border-color: rgba(255, 107, 0, 0.3);
+}
+
+.glass-card:hover::before {
+    opacity: 1;
+}
+
+/* Gradient Text */
+.gradient-text {
+    background: linear-gradient(135deg, var(--primary, #FF6B00), var(--secondary, #00FFFF), var(--accent-1, #FF00FF));
+    background-size: 200% auto;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    font-weight: 800;
+    margin-bottom: 10px;
+    animation: shine 5s linear infinite;
+}
+
+@keyframes shine {
+    to {
+      background-position: 200% center;
+    }
+}
+
+/* Metric values */
+.metric-value {
+    font-size: 2.2rem;
+    font-weight: 700;
+    color: var(--text-main, #FFFFFF);
+    margin: 5px 0;
+    letter-spacing: -0.5px;
+}
+
+.metric-label {
+    font-size: 0.95rem;
+    font-weight: 500;
+    color: var(--text-muted, #8A8D93);
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+}
+
+/* Sidebar Customization */
+[data-testid="stSidebar"] {
+    background: #1A1C23 !important;
+    border-right: none !important;
+}
+
+/* Buttons */
+.stButton > button {
+    background: linear-gradient(90deg, var(--primary, #FF6B00), var(--secondary, #00FFFF));
+    color: white;
+    border: none;
+    border-radius: 8px;
+    padding: 12px 28px;
+    font-weight: 600;
+    font-size: 1rem;
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.stButton > button:hover {
+    transform: scale(1.05);
+    box-shadow: 0 8px 25px rgba(255, 107, 0, 0.4);
+    color: white;
+}
+
+/* DataFrame Customization */
+[data-testid="stDataFrame"] {
+    border-radius: 8px;
+    overflow: hidden;
+    border: 1px solid var(--card-border, #2A2A2A);
+    background: var(--card-bg, #151515);
+}
+
+/* Info alerts */
+.stAlert {
+    background: rgba(255, 107, 0, 0.05);
+    border: 1px solid var(--primary, rgba(255, 107, 0, 0.2));
+    border-radius: 8px;
+    backdrop-filter: blur(10px);
+}
+
+/* Tabs */
+.stTabs [data-baseweb="tab-list"] {
+    gap: 24px;
+    background-color: transparent;
+}
+
+.stTabs [data-baseweb="tab"] {
+    height: 50px;
+    white-space: pre-wrap;
+    background-color: transparent;
+    border-radius: 4px 4px 0px 0px;
+    gap: 1px;
+    padding-top: 10px;
+    padding-bottom: 10px;
+    color: var(--text-muted, #8A8D93);
+}
+
+.stTabs [aria-selected="true"] {
+    background-color: transparent;
+    color: var(--primary, #FF6B00);
+    font-weight: 600;
+    border-bottom: 2px solid var(--primary, #FF6B00);
+}
+
+/* Plotly Chart Outlines */
+[data-testid="stPlotlyChart"] {
+    background: var(--card-bg, #18181C);
+    border: 1px solid var(--card-border, rgba(255,255,255,0.05));
+    border-radius: 12px;
+    padding: 16px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6);
+}
+
+/* Hide default streamlit menu and footer */
+#MainMenu {visibility: hidden;}
+footer {visibility: hidden;}
+/* Header is now visible */
